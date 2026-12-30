@@ -4,12 +4,11 @@ resolver = "3"
 
 [package]
 name = "libgit-rs"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.101"
 license = "Apache-2.0"
 description = "Dual-backend Rust Git engine (gitoxide + libgit2 + imara-diff) for repository inspection, commit graph, blame, staging, committing, and structured diffs"
-homepage = "https://github.com/honsunrise/libgit-rs"
 repository = "https://github.com/honsunrise/libgit-rs"
 keywords = ["git", "gitoxide", "libgit2", "diff", "blame"]
 categories = ["development-tools", "api-bindings"]
@@ -44,7 +43,7 @@ gix = { version = "0.91", default-features = false, features = [
   "max-performance",
 ], optional = true }
 imara-diff = "0.2"
-nsh-core = { version = "0.11.1", default-features = false, optional = true }
+nsh-core = { version = "0.12.0", default-features = false, optional = true }
 serde = { version = "1", features = ["derive"] }
 
 [dev-dependencies]
