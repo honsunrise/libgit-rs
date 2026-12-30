@@ -1,0 +1,18 @@
+{
+  "name": "nsh-git-inspector-example",
+  "id": "dev.nsh.git.example.inspector",
+  "version": "1.0.0",
+  "build": 1,
+  "capabilities": {
+    "windows": true,
+    "fs": {
+      "read": ["${dataDir}", "${pluginDir}/demo-repo"],
+      "write": ["${dataDir}", "${pluginDir}/demo-repo"]
+    }
+  },
+  "dependencies": {
+    "nsh-git": {
+      "path": "../.."
+    }
+  }
+}

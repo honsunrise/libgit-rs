@@ -1,0 +1,47 @@
+[package]
+name = "nsh-git"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Native Shell (nshm) module for libgit-rs (gitoxide + libgit2 + imara-diff) with capability sandboxing"
+homepage = "https://github.com/honsunrise/libgit-rs"
+repository = "https://github.com/honsunrise/libgit-rs"
+keywords = ["nsh", "nshm", "git", "gitoxide", "libgit2"]
+categories = ["development-tools", "api-bindings"]
+readme = "../../README.md"
+include = [
+  "/src/**",
+  "/tests/**",
+  "/examples/git-inspector/*.ts",
+  "/examples/git-inspector/*.tsx",
+  "/examples/git-inspector/*.json",
+  "/LICENSE-APACHE",
+  "/Cargo.toml",
+  "/nsh.json",
+]
+
+[features]
+default = ["nsh", "gix", "libgit2"]
+gix = ["libgit-rs/gix"]
+libgit2 = ["libgit-rs/libgit2"]
+nsh = ["dep:nsh-core", "libgit-rs/nsh"]
+
+[dependencies]
+libgit-rs = { version = "=0.1.0", path = "../..", default-features = false }
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dev-dependencies]
+nsh-base = { version = "0.11.1", features = ["editor"] }
+nsh-core = { version = "0.11.1", features = ["declarations"] }
+nsh-engine = { version = "0.11.1", default-features = false }
+nsh-testing = { version = "0.11.1", features = ["bundle"] }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
